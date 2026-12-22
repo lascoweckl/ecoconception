@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STI2D — Séquence 3 — Éco-conception</title>
+<link rel="icon" type="image/png" href="images/logo_sti2d.png">
+<style>
+:root{--bleu:#005f62;--bleu2:#008184;--clair:#eef8f8;--orange:#e48a36;--violet:#7457a6;--gris:#5c6773;--bord:#c8dfe0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:#f3f6f8;color:#263442;font:16px/1.55 "Segoe UI",Arial,sans-serif}
+header{background:linear-gradient(135deg,#005f62,#008184);color:#fff;padding:32px 20px}
+.wrap{max-width:1050px;margin:auto}
+.header-grid{display:grid;grid-template-columns:135px minmax(0,1fr) 135px;gap:24px;align-items:center}
+.sti2d-logo{width:125px;height:125px;background:#fff;border-radius:14px;padding:7px;display:flex;align-items:center;justify-content:center;box-shadow:0 5px 16px #0003}
+.sti2d-logo img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.cantau-logo{justify-self:end}
+.eyebrow{font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.85;font-size:.82rem}
+h1{margin:.25rem 0 .4rem;font-size:2.05rem;line-height:1.1}
+header p{max-width:800px;margin:0;opacity:.94}
+main{max-width:1050px;margin:26px auto;padding:0 18px 55px}
+.intro{background:#fff;border:1px solid var(--bord);border-left:5px solid var(--orange);border-radius:16px;padding:22px 25px;margin-bottom:20px;box-shadow:0 6px 18px #005f6210}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:24px;box-shadow:0 6px 18px #005f6210;display:flex;flex-direction:column}
+.num{display:inline-flex;width:48px;height:48px;align-items:center;justify-content:center;border-radius:50%;background:var(--bleu2);color:#fff;font-size:1.25rem;font-weight:800;margin-bottom:14px}
+h2{color:var(--bleu);font-size:1.3rem;margin:0 0 10px}
+.card p{flex:1;color:#53636d;margin:0 0 12px}
+a.btn{display:block;text-decoration:none;text-align:center;color:#fff;background:var(--bleu2);padding:13px 15px;border-radius:10px;font-weight:700;margin-top:12px}
+a.btn:hover{background:var(--bleu);transform:translateY(-1px)}
+a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.note{margin-top:20px;padding:14px 16px;background:#fff7dc;border-left:4px solid #e7ad2f;border-radius:8px}
+footer{text-align:center;color:#71808d;font-size:.85rem;padding:20px}
+.chapter{margin-top:30px}
+.chapter-title{display:flex;align-items:center;gap:12px;background:var(--bleu);color:#fff;padding:16px 21px;border-radius:12px;margin:0 0 16px;font-size:1.42rem}
+.chapter-title .num{background:#ffffff24;width:38px;height:38px;margin:0;flex-shrink:0;font-size:1.1rem}
+.content{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:24px;margin:0 0 16px;box-shadow:0 6px 18px #005f6210}
+.content h3{margin:0 0 14px;color:var(--bleu);font-size:1.25rem;line-height:1.3}
+.content h4{margin:20px 0 8px;color:var(--bleu);font-size:1rem}
+.content p{margin:0 0 12px}
+.content p:last-child{margin-bottom:0}
+.content li{margin:6px 0}
+.content ul,.content ol{padding-left:25px;margin:10px 0 18px}
+.video{width:100%;max-width:800px;aspect-ratio:16/9;margin:16px auto 8px;border-radius:12px;overflow:hidden;background:#102e33}
+.video iframe{width:100%;height:100%;display:block;border:0}
+.video-fallback{text-align:center;font-size:.9rem;margin:0 0 20px!important}
+a{color:var(--bleu);text-underline-offset:3px}
+.content a.btn{max-width:100%;display:inline-block}
+figure{margin:20px auto;text-align:center}
+figure img{display:block;max-width:100%;height:auto;margin:auto;border:1px solid var(--bord);border-radius:10px;background:#fff}
+figcaption{font-size:.9rem;color:var(--gris);margin-top:7px}
+.resources{background:var(--clair);border:1px solid var(--bord);border-radius:10px;padding:16px 18px;margin:18px 0}
+.resources h4{margin:0 0 10px}
+.resources a{font-weight:600;display:inline-block;overflow-wrap:anywhere}
+.resources ul{margin:0;padding-left:22px}
+.resources li:last-child{margin-bottom:0}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0}
+.subnav a{font-weight:600;color:var(--bleu);background:var(--clair);border:1px solid var(--bord);border-radius:8px;padding:8px 11px;text-decoration:none;font-size:.9rem}
+.subnav a:hover{background:var(--bleu);color:white}
+.return{display:flex;justify-content:flex-end;margin:15px 0}
+.return a{font-weight:600;font-size:.9rem}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.header-grid{grid-template-columns:82px minmax(0,1fr) 82px;gap:14px}.sti2d-logo{width:76px;height:76px}h1{font-size:1.7rem}}
+@media(max-width:520px){header{padding:20px 15px}.header-grid{grid-template-columns:1fr 1fr}.heading{grid-row:2;grid-column:1/-1}.cantau-logo{grid-column:2;grid-row:1}h1{font-size:1.65rem}.content,.card,.intro{padding:18px}.chapter-title{font-size:1.2rem;padding:12px}.content h3{font-size:1.15rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}a.btn:hover{transform:none}}
+@media print{body{background:#fff}header{background:#fff!important;color:#005f62;border-bottom:3px solid #005f62}.card,.intro,.content{box-shadow:none}.chapter-title{background:#fff;color:#005f62;border:1px solid var(--bord)}.chapter-title .num{background:#eef8f8}a.btn{color:#005f62;background:#eef8f8;border:1px solid #c8dfe0}.video,.subnav,.return{display:none}figure,.resources{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header id="haut">
+  <div class="wrap header-grid">
+    <div class="sti2d-logo"><img src="images/logo_sti2d.png" alt="Logo STI2D"></div>
+    <div class="heading">
+      <div class="eyebrow">Première STI2D • Séquence 3 • Éco-conception</div>
+      <h1>Maisons écologiques mais aussi économiques</h1>
+      <p>Quelles propositions&nbsp;?</p>
+    </div>
+    <div class="sti2d-logo cantau-logo"><img src="images/logo_cantau.webp" alt="Logo du lycée Cantau"></div>
+  </div>
+</header>
+
+<main>
+  <section class="intro" id="sommaire" aria-labelledby="titre-sommaire">
+    <h2 id="titre-sommaire">Organisation de la séquence</h2>
+    <p>De la découverte des maisons du futur à la conception puis à la fabrication d’une maquette de maison.</p>
+    <nav class="subnav" aria-label="Accès direct aux activités">
+      <a href="#video">1-1 — Vidéo</a>
+      <a href="#questions">1-2 — Questions préliminaires</a>
+      <a href="#presentation">2-1 — Présentation</a>
+      <a href="#croquis">2-2 — Croquis et plans</a>
+      <a href="#modelisation">2-3 — Modélisation 3D</a>
+      <a href="#sketchup">3-1 — SketchUp</a>
+      <a href="#dxf">3-2 — DXF</a>
+      <a href="#laser">3-3 — Découpe laser</a>
+      <a href="#assemblage">3-4 — Assemblage</a>
+    </nav>
+  </section>
+  <nav class="grid" aria-label="Sommaire des trois parties">
+    <article class="card"><div class="num">1</div><h2>Contexte</h2><p>Découvrir les maisons écoresponsables et répondre aux questions préliminaires.</p><a class="btn" href="#contexte">Ouvrir la partie 1</a></article>
+    <article class="card"><div class="num">2</div><h2>Cas concret</h2><p>Concevoir la maison de la famille Dupont, réaliser les plans et la modélisation 3D.</p><a class="btn" href="#cas-concret">Ouvrir la partie 2</a></article>
+    <article class="card"><div class="num">3</div><h2>Maquettage – Fabrication</h2><p>Préparer les fichiers DXF, optimiser la découpe laser et assembler la maquette.</p><a class="btn" href="#fabrication">Ouvrir la partie 3</a></article>
+  </nav>
+
+  <section class="chapter" id="contexte" aria-labelledby="titre-contexte">
+    <h2 class="chapter-title" id="titre-contexte"><span class="num">1</span>Contexte</h2>
+    <article class="content" id="video">
+      <h3>1-1) – Vidéo</h3>
+      <p>Regarder la vidéo&nbsp;:</p>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/JVl7_dv7m38" title="Vidéo — Les maisons du futur" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <p class="video-fallback"><a href="https://www.youtube.com/watch?v=JVl7_dv7m38" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo sur YouTube si nécessaire</a></p>
+      <ul>
+        <li>Faire un petit résumé sur feuille.</li>
+        <li>Répondre au QCM.</li>
+      </ul>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbxlfdQLw-5EXFudh-tIDdv8pFxSnKANT2QwrKulZWesJWU94nNuPUVljWJsvspwDBs0/exec" target="_blank" rel="noopener noreferrer">Répondre au QCM 1 – Les maisons écoresponsables ↗</a>
+    </article>
+    <article class="content" id="questions">
+      <h3>1-2) – Questions préliminaires</h3>
+      <ul>
+        <li>Que veut dire l’acronyme RT&nbsp;? Et désormais RE&nbsp;?</li>
+        <li>Quels sont les axes importants de la RT 2012&nbsp;? Et de la RE 2020&nbsp;?</li>
+        <li>La réglementation thermique 2012 était-elle la première en France&nbsp;?</li>
+        <li>Quelles sont les caractéristiques à prendre en compte afin de choisir les meilleurs matériaux pour notre future maison&nbsp;?</li>
+        <li>Qu’est-ce que la résistance thermique d’une paroi&nbsp;? Comment la calcule-t-on&nbsp;?</li>
+        <li>Qu’est-ce que la compacité d’un bâtiment&nbsp;?</li>
+      </ul>
+      <div class="note">
+        <p>Comme nous venons de le voir, de nombreuses propositions émergent des ingénieurs et des architectes pour nous proposer des maisons du futur très respectueuses de l’environnement. Toutes ces solutions ne sont pas financièrement viables ou accessibles.</p>
+        <p>Pour permettre une approche écologique et économique, nous allons revenir à la maison capable de profiter au maximum des énergies gratuites (dites renouvelables).</p>
+        <p>En partant d’un cas réel, nous allons proposer aux futurs propriétaires d’une maison des idées pour réduire les coûts des énergies indispensables à une vie moderne.</p>
+        <p>Pour ce faire, nous allons principalement travailler sur <strong>la forme de la maison, son orientation, les matériaux utilisés ainsi que les énergies qu’elle devra utiliser.</strong></p>
+      </div>
+    </article>
+    <div class="return"><a href="#sommaire">↑ Retour au sommaire</a></div>
+  </section>
+
+  <section class="chapter" id="cas-concret" aria-labelledby="titre-cas">
+    <h2 class="chapter-title" id="titre-cas"><span class="num">2</span>Cas concret</h2>
+    <article class="content" id="presentation">
+      <h3>2-1) – Conception de la maison de la famille Dupont – Présentation</h3>
+      <p>Dans un nouvel écoquartier, la famille Dupont, nouvelle propriétaire d’un terrain, souhaite construire une maison à la suite de l’acceptation du permis de construire par la mairie.</p>
+      <p>Pour cela, elle fait appel à un maître d’œuvre afin de la guider au mieux durant toutes les étapes de réalisation de la maison.</p>
+      <p>La famille désire un logement comprenant&nbsp;:</p>
+      <ul>
+        <li>1 salon – salle à manger</li>
+        <li>1 cuisine</li>
+        <li>3 chambres</li>
+        <li>1 salle de bain</li>
+        <li>1 WC</li>
+        <li>1 garage</li>
+        <li>1 cellier</li>
+      </ul>
+      <div class="note"><strong>NB&nbsp;:</strong> dans le cadre de cette étude, le logement doit respecter les exigences de la RT 2012 et est situé sur la <strong>parcelle 15</strong> (voir le plan ci-dessous).</div>
+      <figure>
+        <img src="images/plan_lotissement.webp" alt="Plan du lotissement avec les parcelles numérotées" loading="lazy">
+        <figcaption>Plan du lotissement – Parcelle n° 15</figcaption>
+      </figure>
+    </article>
+    <article class="content" id="croquis">
+      <h3>2-2) – Croquis et plans</h3>
+      <p>Vous êtes le maître d’œuvre de ce projet et devez satisfaire les besoins du maître d’ouvrage, le client (voir les contraintes ci-dessus).</p>
+      <p>Après avoir répondu aux questions du travail préliminaire, proposer deux architectures de maisons différentes pour le propriétaire du terrain (parcelle 15).</p>
+      <ol type="a">
+        <li>Réaliser deux esquisses qui permettront de répondre à ses besoins, mais également aux contraintes environnementales.
+          <div class="resources">
+            <h4>Ressources PDF</h4>
+            <ul>
+              <li><a href="ressources/Aide%20maison%20RT%202012.pdf" target="_blank" rel="noopener noreferrer">Aide maison RT 2012.pdf ↗</a></li>
+              <li><a href="ressources/2021.02.18_DP_RE2020_EcoConstruire_0.pdf" target="_blank" rel="noopener noreferrer">2021.02.18_DP_RE2020_EcoConstruire_0.pdf ↗</a></li>
+              <li><a href="ressources/Cours%20Dessins%20darchitecture.pdf" target="_blank" rel="noopener noreferrer">Cours Dessins darchitecture.pdf ↗</a></li>
+            </ul>
+          </div>
+        </li>
+        <li>Donner les avantages et les inconvénients de chacune d’entre elles.</li>
+      </ol>
+      <p>À partir de là, choisissez la maison qui vous convient le mieux.</p>
+      <h4>Pour la maison choisie&nbsp;:</h4>
+      <ul>
+        <li>Faire un schéma de répartition (pièces représentées par des blocs).</li>
+        <li>Représenter les plans définitifs de la maison sur la feuille A4 ou A3 fournie, à l’échelle 1/50 (1 cm représente 50 cm).</li>
+        <li>Placer sur votre croquis la rose des vents afin de montrer l’orientation de la construction.</li>
+      </ul>
+      <figure><img src="images/les_deux_maisons.webp" alt="Exemples de deux propositions de maisons" loading="lazy"><figcaption>Les deux propositions de maisons</figcaption></figure>
+      <p>Une fois le travail terminé sur papier, réaliser la modélisation à l’aide du logiciel 3D SketchUp.</p>
+      <a class="btn" href="https://script.google.com/macros/s/AKfycbyyw9bHzHiCFqDfdUeW0EXFtbjX9o0lLyfE5IaoEK0Q0BedmQU6p-nKGxyTby6tkrH1/exec" target="_blank" rel="noopener noreferrer">Répondre au QCM 2 – RT 2012 ↗</a>
+    </article>
+    <article class="content" id="modelisation">
+      <h3>2-3) – Modélisation 3D</h3>
+      <p>En reprenant la proposition retenue, vous réaliserez la modélisation 3D de l’habitat pour la présenter au client.</p>
+      <div class="resources">
+        <h4>Ressources</h4>
+        <ul><li><a href="ressources/creer_sa_maison_Sketchup.pdf" target="_blank" rel="noopener noreferrer">creer_sa_maison_Sketchup.pdf ↗</a></li>
+		</ul>
+      </div>
+      <h4>Travail demandé&nbsp;:</h4>
+      <ul>
+        <li>Réaliser la maison obtenue sous forme numérique (attention aux dimensions).</li>
+        <li>Ajouter, toujours à la bonne échelle, la parcelle n° 15 sur laquelle cette construction sera implantée.</li>
+        <li>Orienter correctement la future habitation dans une logique de développement durable (DD).</li>
+        <li>Ajouter les ombres et préciser l’impact des arbres (hauteur actuelle&nbsp;: 5 mètres) prévus en partie basse de cette parcelle, juste à la bordure de celle-ci.</li>
+      </ul>
+      <figure><img src="images/modelisation_3D.webp" alt="Exemple de modélisation 3D de la maison" loading="lazy"><figcaption>Exemple de modélisation 3D</figcaption></figure>
+    </article>
+    <div class="return"><a href="#sommaire">↑ Retour au sommaire</a></div>
+  </section>
+  <section class="chapter" id="fabrication" aria-labelledby="titre-fabrication">
+    <h2 class="chapter-title" id="titre-fabrication"><span class="num">3</span>Maquettage – Fabrication</h2>
+    <article class="content">
+      <p>En vue de la réalisation d’une maquette et de l’utilisation de la découpe laser, il vous faut transformer votre travail réalisé à partir du logiciel SketchUp au format DXF.</p>
+      <h3>Exemples de réalisation</h3>
+      <div class="video"><iframe src="https://www.youtube-nocookie.com/embed/NmfgvqGhrIc" title="Exemples de réalisation de maquettes" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+      <p class="video-fallback"><a href="https://youtu.be/NmfgvqGhrIc" target="_blank" rel="noopener noreferrer">Ouvrir la vidéo sur YouTube si nécessaire</a></p>
+    </article>
+    <article class="content" id="sketchup">
+      <h3>3-1) – Avec SketchUp 2014 (postes élèves)</h3>
+      <ul><li>Afficher les vues de façades.</li><li>Exporter chaque vue au format image JPEG (.jpeg). Cela créera un nouveau fichier pour chaque vue.</li></ul>
+    </article>
+    <article class="content" id="dxf">
+      <h3>3-2) – Convertir en DXF</h3>
+      <p>Rendez-vous sur le lien suivant et convertissez vos images JPEG en DXF.</p>
+      <a class="btn" href="https://www.technodarracq.fr/outils/convertisseur-dxf/" target="_blank" rel="noopener noreferrer">Ouvrir le convertisseur DXF ↗</a>
+    </article>
+    <article class="content" id="laser">
+      <h3>3-3) – Allez à la découpe laser</h3>
+      <p>Afin d’optimiser votre planche de carton, vous pouvez utiliser l’outil suivant, qui disposera vos différents fichiers DXF en limitant la perte de matériaux.</p>
+      <a class="btn" href="https://lascoweckl.github.io/Optimisation-mat-riaux-d-coupe-laser/" target="_blank" rel="noopener noreferrer">Ouvrir l’outil d’optimisation de découpe laser ↗</a>
+    </article>
+    <article class="content" id="assemblage">
+      <h3>3-4) – Assemblage</h3>
+      <p>Assemblez et enjolivez votre maquette comme sur la vidéo ci-dessus.</p>
+    </article>
+    <div class="return"><a href="#sommaire">↑ Retour au sommaire</a></div>
+  </section>
+</main>
+<footer>STI2D — Séquence 3 — Éco-conception — Lycée Cantau</footer>
+</body>
+</html>
